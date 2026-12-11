@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>联系我</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif; 
+        }
+
+        body {
+            padding: 2rem 1rem;
+            max-width: 800px; 
+            margin: 0 auto;
+            color: #333;
+            background-color: #f8f9fa; 
+        }
+
+        .biaoti {
+            text-align: center;
+            margin-bottom: 0.8rem;
+            font-size: 2.2rem;
+            color: #333;
+            font-weight: 500;
+            margin-top: 30px; 
+        }
+
+        .fubiaoti {
+            text-align: center;
+            color: #666;
+            margin-bottom: 2.5rem;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .lianxibiaodan {
+            background: #ffffff;
+            padding: 2.5rem;
+            border-radius: 15px; 
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); 
+        }
+
+        .biaodanzu {
+            margin-bottom: 1.8rem;
+        }
+
+        .biaodanzu label {
+            display: block;
+            margin-bottom: 0.8rem;
+            color: #555;
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        .biaodankongjian {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px; 
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .biaodankongjian:focus {
+            outline: none;
+            border-color: #409eff; 
+            box-shadow: 0 0 0 3px rgba(64, 158, 255, 0.15);
+        }
+
+        textarea.biaodankongjian {
+            min-height: 150px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .dongtaikuang {
+            position: relative;
+            margin-bottom: 1.8rem;
+        }
+
+        .dongtaikuang input {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            padding-top: 1.4rem;
+            transition: all 0.3s ease;
+        }
+
+        .dongtaikuang span {
+            position: absolute;
+            left: 1rem;
+            top: 0.9rem;
+            color: #999;
+            font-size: 0.95rem;
+            transition: 0.3s;
+            pointer-events: none;
+        }
+
+        .dongtaikuang input:focus {
+            outline: none;
+            border-color: #409eff;
+            box-shadow: 0 0 0 3px rgba(64, 158, 255, 0.15);
+        }
+
+        .dongtaikuang input:focus~span,
+        .dongtaikuang input:not(:placeholder-shown)~span {
+            transform: translateY(-0.7rem);
+            font-size: 0.8rem;
+            color: #409eff; 
+            background-color: #ffffff;
+            padding: 0 0.4rem;
+        }
+
+        .manyidu {
+            margin: 2rem 0;
+        }
+
+        .manyidu-label {
+            display: block;
+            margin-bottom: 0.8rem;
+            color: #555;
+            font-size: 1rem;
+        }
+
+        .manyidu-range {
+            width: 100%;
+            margin: 1rem 0;
+            accent-color: #409eff; 
+            height: 8px;
+            border-radius: 4px;
+        }
+
+        .manyidu-output {
+            color: #409eff;
+            font-size: 1rem;
+            margin-top: 0.8rem;
+            display: block;
+            text-align: center;
+        }
+
+        .anniu {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .zhuyaoniu {
+            background: #409eff; 
+            color: white;
+            border: none;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 8px rgba(64, 158, 255, 0.2);
+        }
+
+        .zhuyaoniu:hover {
+            background: #3390ff;
+            transform: translateY(-2px); 
+            box-shadow: 0 4px 12px rgba(64, 158, 255, 0.3);
+        }
+
+        .chongzhianniu {
+            background: #f5f7fa;
+            color: #666;
+            border: 1px solid #e0e0e0;
+        }
+
+        .chongzhianniu:hover {
+            background: #eef2f7;
+            transform: translateY(-2px);
+        }
+
+        .chenggongxiaoxi {
+            background: #f0fff4;
+            color: #22c55e;
+            padding: 1.2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            display: none;
+            text-align: center;
+            border: 1px solid #d1fae5;
+        }
+
+        @media (max-width: 768px) {
+            .lianxibiaodan {
+                padding: 1.8rem;
+            }
+            .biaoti {
+                font-size: 1.8rem;
+            }
+            .anniu {
+                padding: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1 class="biaoti">联系我们</h1>
+    <p class="fubiaoti">有任何问题或需求，请随时与我们联系，我们将尽快回复您</p>
+
+    <div class="lianxibiaodan">
+        <div class="chenggongxiaoxi" id="chenggongxiaoxi">
+            您的消息已发送成功，我们会尽快回复您！
+        </div>
+
+        <form id="lianxibiaodan">
+            <div class="dongtaikuang">
+                <input type="text" id="xingming" required placeholder="">
+                <span>姓名</span>
+            </div>
+
+            <div class="dongtaikuang">
+                <input type="tel" id="dianhua" required placeholder="">
+                <span>请输入您的联系电话</span>
+            </div>
+
+            <div class="biaodanzu">
+                <label for="shengri">生日</label>
+                <input type="date" id="shengri" class="biaodankongjian" required>
+            </div>
+
+            <div class="biaodanzu">
+                <label for="youxiang">邮箱</label>
+                <input type="email" id="youxiang" class="biaodankongjian" required>
+            </div>
+
+            <div class="biaodanzu">
+                <label for="zhuti">主题</label>
+                <input type="text" id="zhuti" class="biaodankongjian" required>
+            </div>
+
+            <div class="biaodanzu">
+                <label for="xiaoxi">消息</label>
+                <textarea id="xiaoxi" class="biaodankongjian" required></textarea>
+            </div>
+
+            <div class="manyidu">
+                <span class="manyidu-label">请评价您的满意度：</span>
+                0<input type="range" name="satisfaction" id="manyidu" min="0" max="100" step="1" value="50"
+                    class="manyidu-range">100
+                <output id="manyiduValue" class="manyidu-output">当前满意度：50分</output>
+            </div>
+
+            <button type="submit" class="anniu zhuyaoniu">发送消息</button>
+            <button type="reset" class="anniu chongzhianniu">重置</button>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById('lianxibiaodan');
+        const successMsg = document.getElementById('chenggongxiaoxi');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            successMsg.style.display = 'block';
+
+            form.reset();
+            document.getElementById('manyiduValue').textContent = '当前满意度：50分';
+
+            setTimeout(() => {
+                successMsg.style.display = 'none';
+            }, 3000);
+        });
+
+        const manyiduSlider = document.getElementById('manyidu');
+        const manyiduOutput = document.getElementById('manyiduValue');
+
+        manyiduSlider.addEventListener('input', function () {
+            manyiduOutput.textContent = `当前满意度：${this.value}分`;
+        });
+
+        document.querySelector('.chongzhianniu').addEventListener('click', function () {
+            setTimeout(() => {
+                manyiduOutput.textContent = `当前满意度：${manyiduSlider.value}分`;
+            }, 0);
+        });
+    </script>
+</body>
+</html>

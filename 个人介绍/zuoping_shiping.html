@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>视频作品展示</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            text-decoration: none; 
+        }
+
+        body {
+            background-color: #f8f9fa; 
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px; 
+            padding: 40px 20px;
+            font-family: "Microsoft Yahei", sans-serif; 
+        }
+
+        .work-card {
+            width: 320px; 
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+            overflow: hidden; 
+            transition: all 0.3s ease; 
+        }
+
+        .work-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .work-card img {
+            width: 100%;
+            height: 220px; 
+            object-fit: cover;
+            object-position: center top; 
+            display: block; 
+        }
+
+        .work-card h3 {
+            padding: 18px 0;
+            text-align: center;
+            font-size: 19px;
+            color: #333333;
+            font-weight: 500; 
+        }
+
+        .work-card a:hover h3 {
+            color: #409eff;
+        }
+
+        @media (max-width: 768px) {
+            .work-card {
+                width: 90%; 
+            }
+            .work-card img {
+                height: 180px; 
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="work-card">
+        <div>
+            <a href="./作品/视频/【第五人格】代替我.mp4" target="_blank">
+                <img src="./作品/视频/代替我.png" alt="【第五人格】代替我">
+                <h3>【第五人格】代替我</h3>
+            </a>
+        </div>
+    </div>
+
+    <div class="work-card">
+        <div>
+            <a href="./作品/视频/【第五人格】失眠飞行.mp4" target="_blank">
+                <img src="./作品/视频/失眠飞行.png" alt="【第五人格】失眠飞行">
+                <h3>【第五人格】失眠飞行</h3>
+            </a>
+        </div>
+    </div>
+
+    <div class="work-card">
+        <div>
+            <a href="./作品/视频/原来是猫猫啊.mp4" target="_blank">
+                <img src="./作品/视频/猫猫.png" alt="原来是猫猫啊">
+                <h3>原来是猫猫啊</h3>
+            </a>
+        </div>
+    </div>
+
+    <div class="work-card">
+        <div>
+            <a href="./作品/视频/可爱互动.mp4" target="_blank">
+                <img src="./作品/视频/可爱互动.png" alt="可爱互动">
+                <h3>可爱互动</h3>
+            </a>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cyx的作业</title>
+    <style>
+        html {
+            height: 100%;
+        }
+
+        body {
+            background: -webkit-linear-gradient(red, blue);
+            background-repeat: no-repeat;
+            background-size: 100% 100%;
+        }
+
+        .a001 {
+            width: 300px;
+            height: 300px;
+            margin: 280px auto;
+            perspective: 2000px;
+            transform-style: preserve-3d;
+            animation: rotate 20s linear infinite;
+        }
+
+        .a1,
+        .a2,
+        .a3,
+        .a4,
+        .a5,
+        .a6 {
+            display: inline-block;
+            width: 200px;
+            height: 200px;
+            position: absolute;
+            border: 3px solid rgb(23, 29, 56);
+            border-radius: 10px;
+            background-color: rgba(255, 255, 255, 0.75);
+
+        }
+
+        .yaun1,
+        .yaun2,
+        .yaun3,
+        .yaun4,
+        .yaun5,
+        .yaun01,
+        .yaun02,
+        .yaun03,
+        .yaun04,
+        .yaun05,
+        .yaun06 {
+            width: 30px;
+            height: 30px;
+            background-color: rgb(80, 156, 255);
+            position: absolute;
+            border: 3px solid rgb(27, 40, 97);
+            border-radius: 50%;
+            box-sizing: border-box;
+        }
+
+        .yaun1 {
+            top: 17px;
+            left: 17px;
+        }
+
+        .yaun2 {
+            top: 17px;
+            right: 17px;
+        }
+
+        .yaun3 {
+            bottom: 17px;
+            left: 17px;
+        }
+
+        .yaun4 {
+            bottom: 17px;
+            right: 17px;
+        }
+
+        .yaun5 {
+            top: 85px;
+            left: 85px;
+        }
+
+        .yaun01,
+        .yaun02 {
+            top: 36px;
+        }
+
+        .yaun03,
+        .yaun04 {
+            top: 85px;
+        }
+
+        .yaun05,
+        .yaun06 {
+            bottom: 36px;
+        }
+
+        .yaun01,
+        .yaun03,
+        .yaun05 {
+            left: 41px;
+        }
+
+        .yaun02,
+        .yaun04,
+        .yaun06 {
+            right: 41px;
+        }
+
+        .a1 {
+            transform: translateZ(100px);
+        }
+
+        .a2 {
+            transform: rotateY(180deg) translateZ(100px);
+        }
+
+        .a3 {
+            transform: rotateY(90deg) translateZ(100px);
+        }
+
+        .a4 {
+            transform: rotateY(-90deg) translateZ(100px);
+        }
+
+        .a5 {
+            transform: rotateX(90deg) translateZ(100px);
+        }
+
+        .a6 {
+            transform: rotateX(-90deg) translateZ(100px);
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotateX(0) rotateY(0);
+            }
+
+            to {
+                transform: rotateX(360deg) rotateY(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="a001">
+        <div class="a1">
+            <div class="yaun5"></div>
+        </div>
+
+        <div class="a2">
+            <div class="yaun1"></div>
+            <div class="yaun4"></div>
+        </div>
+
+        <div class="a3">
+            <div class="yaun1"></div>
+            <div class="yaun4"></div>
+            <div class="yaun5"></div>
+        </div>
+
+        <div class="a4">
+            <div class="yaun1"></div>
+            <div class="yaun2"></div>
+            <div class="yaun3"></div>
+            <div class="yaun4"></div>
+        </div>
+
+        <div class="a5">
+            <div class="yaun1"></div>
+            <div class="yaun2"></div>
+            <div class="yaun3"></div>
+            <div class="yaun4"></div>
+            <div class="yaun5"></div>
+        </div>
+
+        <div class="a6">
+            <div class="yaun01"></div>
+            <div class="yaun02"></div>
+            <div class="yaun03"></div>
+            <div class="yaun04"></div>
+            <div class="yaun05"></div>
+            <div class="yaun06"></div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

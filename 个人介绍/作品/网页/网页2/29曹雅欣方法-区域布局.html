@@ -1,0 +1,92 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cyx区域Grid布局</title>
+    <style>
+        .container {
+            height: 500px;
+            display: grid;
+            grid-template-areas: 'a  b b'
+                'c  b b'
+                'c e d'
+                'c e f'
+                'g h i';
+            gap: 10px;
+        }
+
+        .container>div {
+            text-align: center;
+            font-size: 24px;
+            color: #fff;
+
+        }
+
+        .one {
+            background: #19CAAD;
+            grid-area: a;
+        }
+
+        .two {
+            background: #8CC7B5;
+            grid-area: b;
+        }
+
+        .three {
+            background: #D1BA74;
+            grid-area: c;
+
+        }
+
+        .four {
+            background: #BEE7E9;
+            grid-area: d;
+
+        }
+
+        .five {
+            background: #E6CEAC;
+            grid-area: e;
+
+        }
+
+        .six {
+            background: #ECAD9E;
+            grid-area: f;
+
+        }
+
+        .seven {
+            background: #DD98B2;
+            grid-area: g;
+
+        }
+
+        .eight {
+            background: #ABE3B7;
+            grid-area: h;
+        }
+
+        .nine {
+            background: #BFB540;
+            grid-area: i;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="one">One</div>
+        <div class="two">Two</div>
+        <div class="three">Three</div>
+        <div class="four">Four</div>
+        <div class="five">Five</div>
+        <div class="six">Six</div>
+        <div class="seven">Seven</div>
+        <div class="eight">Eight</div>
+        <div class="nine">Nine</div>
+    </div>
+</body>
+
+</html>

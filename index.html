@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>曹雅欣 · 前端开发工程师 · 个人简历</title>
+<meta name="description" content="曹雅欣的个人简历 —— 2027 届毕业生，前端开发工程师（实习 / 校招）">
+<style>
+  :root {
+    --ink:        #1f2a37;
+    --ink-soft:   #55616e;
+    --ink-mute:   #8a95a1;
+    --brand:      #1f4e79;
+    --brand-deep: #163a5a;
+    --brand-tint: #eef3f9;
+    --line:       #e5e9f0;
+    --paper:      #ffffff;
+    --bg-a:       #eef1f6;
+    --bg-b:       #e4e9f0;
+    --radius:     16px;
+    --shadow:     0 24px 60px -28px rgba(23, 43, 77, .35), 0 6px 18px -10px rgba(23, 43, 77, .18);
+    --font: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
+  body {
+    font-family: var(--font);
+    color: var(--ink);
+    line-height: 1.72;
+    background:
+      radial-gradient(1200px 600px at 15% -8%, #f4f7fb 0%, transparent 60%),
+      linear-gradient(160deg, var(--bg-a) 0%, var(--bg-b) 100%);
+    min-height: 100vh;
+    padding: 40px 20px 64px;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* 纸张容器 */
+  .resume {
+    width: 100%;
+    max-width: 900px;
+    background: var(--paper);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(31, 78, 121, .06);
+    overflow: hidden;
+    position: relative;
+    animation: rise .7s cubic-bezier(.22, 1, .36, 1) both;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* 顶部色带 */
+  .resume::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--brand-deep), var(--brand) 45%, #4a86bd);
+  }
+
+  .inner { padding: 54px 56px 48px; }
+
+  /* ============ 页眉 ============ */
+  .hero {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 32px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero-main { flex: 1; min-width: 0; }
+
+  .name {
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    color: var(--brand-deep);
+    line-height: 1.1;
+  }
+
+  .accent-line {
+    width: 52px;
+    height: 4px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--brand), #4a86bd);
+    margin: 16px 0 14px;
+  }
+
+  .tagline {
+    font-size: 16px;
+    color: var(--brand);
+    font-weight: 600;
+    letter-spacing: .02em;
+    margin-bottom: 22px;
+  }
+  .tagline .dot { color: var(--ink-mute); margin: 0 8px; font-weight: 400; }
+
+  .facts {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px 22px;
+  }
+
+  .facts li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    min-width: 0;
+  }
+  .facts li svg { flex: none; color: var(--brand); opacity: .85; }
+  .facts li b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .facts li a { color: var(--ink); text-decoration: none; }
+  .facts li a:hover { color: var(--brand); text-decoration: underline; }
+
+  .photo {
+    flex: none;
+    width: 112px;
+    height: 148px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--brand-tint);
+    border: 1px solid var(--line);
+    box-shadow: 0 10px 24px -14px rgba(23, 43, 77, .5);
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* ============ 板块 ============ */
+  .block { padding-top: 34px; }
+
+  .block-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--brand-deep);
+    letter-spacing: .06em;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 22px;
+    position: relative;
+  }
+  .block-title::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: -1px;
+    width: 64px; height: 2px;
+    background: var(--brand);
+    border-radius: 2px;
+  }
+  .ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--brand);
+    color: #fff;
+    flex: none;
+    box-shadow: 0 6px 14px -8px rgba(31, 78, 121, .9);
+  }
+
+  /* 教育 */
+  .edu {
+    display: grid;
+    grid-template-columns: 168px 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  .edu-time {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--brand);
+    font-variant-numeric: tabular-nums;
+    padding-top: 2px;
+  }
+  .edu-school { font-size: 16.5px; font-weight: 700; color: var(--ink); }
+  .edu-major { font-size: 14px; color: var(--ink-soft); margin-top: 4px; }
+
+  /* 竞赛时间线 */
+  .timeline { position: relative; padding-left: 26px; }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 6px; top: 6px; bottom: 8px;
+    width: 2px;
+    background: linear-gradient(var(--brand), transparent);
+    opacity: .25;
+  }
+  .item { position: relative; padding-bottom: 26px; }
+  .item:last-child { padding-bottom: 0; }
+  .item::before {
+    content: "";
+    position: absolute;
+    left: -26px; top: 6px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 2.5px solid var(--brand);
+    box-shadow: 0 0 0 3px var(--brand-tint);
+  }
+
+  .item-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 14px;
+    margin-bottom: 4px;
+  }
+  .item-date {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--brand);
+    font-variant-numeric: tabular-nums;
+    min-width: 56px;
+  }
+  .item-name { font-size: 16px; font-weight: 700; color: var(--ink); flex: 1; }
+  .badge {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--brand);
+    background: var(--brand-tint);
+    border: 1px solid rgba(31, 78, 121, .18);
+    padding: 2px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .points { list-style: none; margin-top: 8px; }
+  .points li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 5px;
+  }
+  .points li::before {
+    content: "";
+    position: absolute;
+    left: 3px; top: 10px;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--brand);
+    opacity: .55;
+  }
+  .points li b { color: var(--ink); font-weight: 600; }
+  .points li a {
+    color: var(--brand);
+    text-decoration: none;
+    word-break: break-all;
+    border-bottom: 1px dashed rgba(31, 78, 121, .4);
+    transition: color .2s, border-color .2s;
+  }
+  .points li a:hover { color: var(--brand-deep); border-color: var(--brand-deep); }
+
+  /* 技能卡片 */
+  .skills {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .skill-card {
+    background: linear-gradient(180deg, #fbfcfe, #f4f7fb);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 20px 18px;
+    transition: transform .22s cubic-bezier(.22,1,.36,1), box-shadow .22s, border-color .22s;
+  }
+  .skill-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 34px -22px rgba(23, 43, 77, .5);
+    border-color: rgba(31, 78, 121, .28);
+  }
+  .skill-card h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--brand-deep);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .skill-card h3::before {
+    content: "";
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--brand);
+  }
+  .skill-card p { font-size: 13.5px; color: var(--ink-soft); line-height: 1.75; }
+
+  /* 评价 */
+  .eval { list-style: none; display: grid; gap: 12px; }
+  .eval li {
+    display: flex;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.75;
+  }
+  .eval li .tick {
+    flex: none;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--brand-tint);
+    color: var(--brand);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+
+  /* ============ 网页作品 ============ */
+  .works {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .work-card {
+    display: block;
+    text-decoration: none;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    transition: transform .22s cubic-bezier(.22,1,.36,1), box-shadow .22s, border-color .22s;
+  }
+  .work-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 34px -22px rgba(23, 43, 77, .5);
+    border-color: rgba(31, 78, 121, .3);
+  }
+  .work-thumb {
+    aspect-ratio: 16 / 10;
+    background: var(--brand-tint);
+    overflow: hidden;
+  }
+  .work-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    transition: transform .45s ease;
+  }
+  .work-card:hover .work-thumb img { transform: scale(1.05); }
+  .work-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+  }
+  .work-name { font-size: 14.5px; font-weight: 600; color: var(--ink); }
+  .work-arrow {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--brand);
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity .2s, transform .2s;
+    white-space: nowrap;
+  }
+  .work-card:hover .work-arrow { opacity: 1; transform: translateX(0); }
+
+  /* ============ 响应式 ============ */
+  @media (max-width: 760px) {
+    body { padding: 16px 12px 40px; }
+    .inner { padding: 36px 24px 34px; }
+    .hero { flex-direction: row-reverse; gap: 18px; }
+    .name { font-size: 32px; }
+    .photo { width: 88px; height: 116px; }
+    .facts { grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+    .edu { grid-template-columns: 1fr; gap: 4px; }
+    .skills { grid-template-columns: 1fr; }
+    .works { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .item-head { gap: 6px 10px; }
+    .item-name { flex-basis: 100%; order: 3; }
+  }
+
+  @media (max-width: 420px) {
+    .facts { grid-template-columns: 1fr; }
+    .works { grid-template-columns: 1fr; }
+    .name { font-size: 28px; }
+  }
+
+  /* ============ 打印 / 导出 PDF ============ */
+  @media print {
+    @page { size: A4; margin: 14mm 12mm; }
+    body {
+      background: #fff !important;
+      padding: 0;
+      display: block;
+    }
+    .resume {
+      max-width: 100%;
+      box-shadow: none;
+      border: none;
+      border-radius: 0;
+      animation: none;
+    }
+    .resume::before { display: none; }
+    .inner { padding: 8mm 4mm; }
+    .block { padding-top: 22px; page-break-inside: avoid; }
+    .item, .skill-card, .edu, .work-card { page-break-inside: avoid; }
+    .skill-card:hover, .work-card:hover { transform: none; box-shadow: none; }
+    .work-card:hover .work-thumb img { transform: none; }
+    .points li a { color: var(--brand); }
+    a { text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+  <main class="resume" role="document">
+    <div class="inner">
+
+      <!-- ===== 页眉 ===== -->
+      <header class="hero">
+        <div class="hero-main">
+          <h1 class="name">曹雅欣</h1>
+          <div class="accent-line"></div>
+          <p class="tagline">2027 届毕业生<span class="dot">·</span>前端开发工程师（实习 / 校招）</p>
+
+          <ul class="facts">
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span><b>姓名</b> 曹雅欣</span>
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+              <span><b>性别</b> 女</span>
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.2L12 16.4 5.7 20.8 8 13.6 2 9.2h7.6z"/></svg>
+              <span><b>政治面貌</b> 群众</span>
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+              <span><b>学历</b> 专科</span>
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 4v5"/></svg>
+              <span><b>专业</b> 计算机</span>
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span><b>可入职</b> 2027.01</span>
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.2-1.1a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg>
+              <span><a href="tel:13229392372">132 2939 2372</a></span>
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+              <span><a href="mailto:1310262580@qq.com">1310262580@qq.com</a></span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="photo">
+          <img src="./个人相片.jpg" alt="曹雅欣 证件照" onerror="this.style.display='none'">
+        </div>
+      </header>
+
+      <!-- ===== 教育背景 ===== -->
+      <section class="block">
+        <h2 class="block-title">
+          <span class="ico">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 10v6"/></svg>
+          </span>
+          教育背景
+        </h2>
+        <div class="edu">
+          <div class="edu-time">2024.09 — 2027.06</div>
+          <div>
+            <div class="edu-school">广东科学技术职业学院</div>
+            <div class="edu-major">计算机科学与技术 / 专科</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 竞赛经历 ===== -->
+      <section class="block">
+        <h2 class="block-title">
+          <span class="ico">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a2 2 0 0 0 0 4h1"/><path d="M17 6h3a2 2 0 0 1 0 4h-1"/></svg>
+          </span>
+          竞赛经历
+        </h2>
+
+        <div class="timeline">
+          <!-- 竞赛 1 -->
+          <div class="item">
+            <div class="item-head">
+              <span class="item-date">2026.05</span>
+              <span class="item-name">海峡两岸暨港澳地区大学生计算机创新作品赛 · 广东省赛</span>
+              <span class="badge">优秀奖（省级）</span>
+            </div>
+            <ul class="points">
+              <li><b>Bug 修复：</b>在项目收尾阶段接手前端工作，独立排查并修复页面 Bug，保障作品正常展示。</li>
+              <li><b>功能整理：</b>梳理页面功能与展示逻辑，配合团队按期完成作品提交。</li>
+              <li><b>作品演示：</b><a href="https://baixuan2026.github.io/school_work/" target="_blank" rel="noopener noreferrer">https://baixuan2026.github.io/school_work/</a></li>
+            </ul>
+          </div>
+
+          <!-- 竞赛 2 -->
+          <div class="item">
+            <div class="item-head">
+              <span class="item-date">2026.12</span>
+              <span class="item-name">华为开发者大赛 · 广东科学技术职业学院站（码道 Agent 创新赛）</span>
+              <span class="badge">优秀奖（校级）</span>
+            </div>
+            <ul class="points">
+              <li><b>作品开发：</b>负责「智匠课堂」AI 应用相关功能的开发，基于华为云完成应用搭建。</li>
+              <li><b>代码仓库：</b><a href="https://gitcode.com/baixuab2026/zhijiang-classroom/member" target="_blank" rel="noopener noreferrer">https://gitcode.com/baixuab2026/zhijiang-classroom/member</a></li>
+              <li><b>应用地址：</b><a href="https://gallery.developer.huaweicloud.com/gallery/00a6a0aecf401000" target="_blank" rel="noopener noreferrer">https://gallery.developer.huaweicloud.com/gallery/00a6a0aecf401000</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 专业技能 ===== -->
+      <section class="block">
+        <h2 class="block-title">
+          <span class="ico">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>
+          </span>
+          专业技能
+        </h2>
+        <div class="skills">
+          <div class="skill-card">
+            <h3>前端基础</h3>
+            <p>熟练掌握 HTML5、CSS3、JavaScript（ES6+），能独立完成页面布局、样式还原与常见交互效果开发；了解 HTTP 协议与浏览器渲染原理，能配合后端完成接口联调。</p>
+          </div>
+          <div class="skill-card">
+            <h3>框架与跨端</h3>
+            <p>熟悉 uni-app 跨端开发框架，有从 0 到 1 独立完成移动端项目的完整经验，能适配多型号手机屏幕；了解 Vue 基本语法与组件化思想，能读懂和维护 Vue 项目。</p>
+          </div>
+          <div class="skill-card">
+            <h3>协作与工具</h3>
+            <p>熟练使用 Git 进行版本管理与团队协作（分支管理、提交规范）；熟悉 AI 编程工具与智能体辅助开发流程，能用于代码编写、调试与优化。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 个人评价 ===== -->
+      <section class="block">
+        <h2 class="block-title">
+          <span class="ico">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.2L12 16.4 5.7 20.8 8 13.6 2 9.2h7.6z"/></svg>
+          </span>
+          个人评价
+        </h2>
+        <ul class="eval">
+          <li>
+            <span class="tick">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            </span>
+            <span>具备独立完成移动端前端项目从设计到上线的完整经验，动手能力强，能独立分析和解决问题。</span>
+          </li>
+          <li>
+            <span class="tick">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            </span>
+            <span>对新技术保持热情，熟悉 AI 与智能体辅助编程，善于借助工具提升效率，具备快速学习和落地新知识的能力。</span>
+          </li>
+          <li>
+            <span class="tick">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            </span>
+            <span>参加过校级、省级竞赛并获奖，抗压能力与执行力较强；工作认真负责，乐于沟通协作，期待在前端开发岗位上持续成长。</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ===== 网页作品 ===== -->
+      <section class="block">
+        <h2 class="block-title">
+          <span class="ico">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          </span>
+          网页作品
+        </h2>
+        <div class="works">
+          <a class="work-card" href="./个人介绍/作品/网页/网页9/作业.html" target="_blank" rel="noopener noreferrer">
+            <div class="work-thumb"><img src="./个人介绍/作品/网页/网页9/001.png" alt="文字排版" loading="lazy"></div>
+            <div class="work-meta"><span class="work-name">文字排版</span><span class="work-arrow">查看 →</span></div>
+          </a>
+          <a class="work-card" href="./个人介绍/作品/网页/网页8/01.html" target="_blank" rel="noopener noreferrer">
+            <div class="work-thumb"><img src="./个人介绍/作品/网页/网页8/001.png" alt="列表应用" loading="lazy"></div>
+            <div class="work-meta"><span class="work-name">列表应用</span><span class="work-arrow">查看 →</span></div>
+          </a>
+          <a class="work-card" href="./个人介绍/作品/网页/网页7/曹雅欣作业%2001.html" target="_blank" rel="noopener noreferrer">
+            <div class="work-thumb"><img src="./个人介绍/作品/网页/网页7/001.png" alt="唯美日历" loading="lazy"></div>
+            <div class="work-meta"><span class="work-name">唯美日历</span><span class="work-arrow">查看 →</span></div>
+          </a>
+          <a class="work-card" href="./个人介绍/作品/网页/网页6/03%20copy.html" target="_blank" rel="noopener noreferrer">
+            <div class="work-thumb"><img src="./个人介绍/作品/网页/网页6/001.png" alt="表格应用" loading="lazy"></div>
+            <div class="work-meta"><span class="work-name">表格应用</span><span class="work-arrow">查看 →</span></div>
+          </a>
+          <a class="work-card" href="./个人介绍/作品/网页/网页5/29曹雅欣作业.html" target="_blank" rel="noopener noreferrer">
+            <div class="work-thumb"><img src="./个人介绍/作品/网页/网页5/001.png" alt="边框绘图" loading="lazy"></div>
+            <div class="work-meta"><span class="work-name">边框绘图</span><span class="work-arrow">查看 →</span></div>
+          </a>
+          <a class="work-card" href="./个人介绍/作品/网页/网页4/29cyx会旋转的骰子.html" target="_blank" rel="noopener noreferrer">
+            <div class="work-thumb"><img src="./个人介绍/作品/网页/网页4/001.png" alt="旋转骰子" loading="lazy"></div>
+            <div class="work-meta"><span class="work-name">旋转骰子</span><span class="work-arrow">查看 →</span></div>
+          </a>
+          <a class="work-card" href="./个人介绍/作品/网页/网页3/29曹雅欣作业/29曹雅欣作业.html" target="_blank" rel="noopener noreferrer">
+            <div class="work-thumb"><img src="./个人介绍/作品/网页/网页3/001.png" alt="弹性布局" loading="lazy"></div>
+            <div class="work-meta"><span class="work-name">弹性布局</span><span class="work-arrow">查看 →</span></div>
+          </a>
+          <a class="work-card" href="./个人介绍/作品/网页/网页2/29曹雅欣方法-区域布局.html" target="_blank" rel="noopener noreferrer">
+            <div class="work-thumb"><img src="./个人介绍/作品/网页/网页2/001.png" alt="区域布局" loading="lazy"></div>
+            <div class="work-meta"><span class="work-name">区域布局</span><span class="work-arrow">查看 →</span></div>
+          </a>
+          <a class="work-card" href="./个人介绍/作品/网页/网页1/29曹雅欣.html" target="_blank" rel="noopener noreferrer">
+            <div class="work-thumb"><img src="./个人介绍/作品/网页/网页1/001.png" alt="滚动日历" loading="lazy"></div>
+            <div class="work-meta"><span class="work-name">滚动日历</span><span class="work-arrow">查看 →</span></div>
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</body>
+</html>

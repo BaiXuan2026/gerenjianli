@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>曹雅欣作业，图形-初音未来</title>
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+        }
+
+        body {
+            position: relative;
+            background: linear-gradient(to bottom, #000000, #6e85cc);
+            background: -webkit-linear-gradient(to bottom, #000000, #6e85cc);
+            /* 我的浏览器不显示，为了兼容还是写了 */
+            min-height: 100vh;
+        }
+
+        .waikuang {
+            width: 0px;
+            height: 0px;
+        }
+
+        #waikuang01 {
+            position: relative;
+            width: 900px;
+            height: 200px;
+            background-color: rgb(255, 255, 255);
+            border: 4px solid #00bfbf;
+            border-radius: 50px;
+            top: 137px;
+            left: 0px;
+        }
+
+        #Miku {
+            border-width: 0px;
+            position: absolute;
+            left: 150px;
+            top: 111px;
+            width: 0px;
+            height: 0px;
+        }
+
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .xuehua {
+            position: absolute;
+            animation: rotate 7s linear infinite;
+            -webkit-animation: rotate 7s linear infinite;
+            /* 兼容 */
+        }
+
+        .xuehua::before {
+            content: '\2744';
+            color: rgb(255, 255, 255);
+            font-size: 35px;
+            text-shadow: 0 0 12px rgb(255, 255, 255);
+        }
+
+        #xuehua1 {
+            position: absolute;
+            top: -50px;
+            left: -100px;
+        }
+
+        #xuehua1::before {
+            font-size: 138px;
+        }
+
+        #xuehua2 {
+            position: absolute;
+            top: -300px;
+            left: 900px;
+        }
+
+        #xuehua2::before {
+            font-size: 285px;
+        }
+
+        #xuehua3 {
+            position: absolute;
+            top: 5px;
+            left: 700px;
+        }
+
+        #xuehua3::before {
+            font-size: 80px;
+        }
+
+        #xuehua4 {
+            position: absolute;
+            top: 346px;
+            left: 283px;
+        }
+
+        #xuehua4::before {
+            font-size: 60px;
+        }
+
+        #xuehua5 {
+            position: absolute;
+            top: 70px;
+            left: 830px;
+        }
+
+        #xuehua5::before {
+            font-size: 35px;
+        }
+
+        #xuehua6 {
+            position: absolute;
+            top: 20px;
+            left: -300px;
+        }
+
+        #xuehua6::before {
+            font-size: 500px;
+        }
+
+        #xuehua7 {
+            position: absolute;
+            top: -50px;
+            left: -100px;
+        }
+
+        #xuehua7::before {
+            font-size: 35px;
+        }
+
+
+        .text_Miku {
+            position: absolute;
+            font-family: "SimSun", serif;
+            font-weight: bold;
+            font-style: italic;
+            font-size: 216px;
+            background: linear-gradient(to top, #50ffff, #162e99);
+            -webkit-background-clip: text;
+            /* 我的浏览器不显示，为了兼容还是写了 */
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            left: 407px;
+            top: 119px;
+        }
+
+        .text_chuyinweilai {
+            position: absolute;
+            font-family: "SimSun", serif;
+            font-weight: bold;
+            font-size: 45px;
+            color: #ffffff;
+            left: 918px;
+            top: 117px;
+        }
+
+        #a1 {
+            position: absolute;
+            left: 204px;
+            top: 228px;
+            width: 65px;
+            height: 109px;
+            display: flex;
+            background-color: rgba(106, 203, 194, 1);
+            -webkit-box-shadow: 3px 3px 2px rgba(0, 0, 0, 0.627);
+        }
+
+        #a2 {
+            position: absolute;
+            left: 270px;
+            top: 127px;
+            width: 25px;
+            height: 113px;
+            display: flex;
+            -webkit-transform: rotate(15deg);
+            box-sizing: border-box;
+            background-color: rgba(65, 199, 189, 1);
+            border-right: 2px solid rgba(0, 0, 0, 1);
+        }
+
+        #a3 {
+            position: absolute;
+            left: 51px;
+            top: 0px;
+            width: 251px;
+            height: 181px;
+            border-radius: 50%;
+            box-sizing: border-box;
+            background-color: rgba(65, 199, 189, 1);
+            display: flex;
+            border: 2px solid #000000;
+        }
+
+        #a5 {
+            position: absolute;
+            left: 228px;
+            top: 26px;
+            width: 106px;
+            height: 118px;
+            display: flex;
+            -webkit-transform: rotate(291deg);
+            background-color: rgba(57, 197, 188, 1);
+            border: 2px solid #000000;
+            box-sizing: border-box;
+            border-left: 0px;
+            border-top: 0px;
+            border-radius: 0 0 122px 0;
+        }
+
+        /* 用背景色 */
+        #a6 {
+            position: absolute;
+            left: 248px;
+            top: 82px;
+            width: 78px;
+            height: 71px;
+            display: flex;
+            -webkit-transform: rotate(278deg);
+            border: 2px solid #000000;
+            border-left: 0px;
+            border-top: 0px;
+            background-color: rgba(255, 255, 255, 1);
+            box-sizing: border-box;
+            border-radius: 0 0 108px 0;
+        }
+
+        #a7 {
+            position: absolute;
+            left: 261px;
+            top: 65px;
+            width: 51px;
+            height: 105px;
+            display: flex;
+            -webkit-transform: rotate(336deg);
+            border: 2px solid #000000;
+            background-color: rgba(57, 197, 188, 1);
+            box-sizing: border-box;
+            border-left: 0px;
+            border-top: 0px;
+            border-radius: 0 0 72px 0;
+        }
+
+        #a8 {
+            position: absolute;
+            left: 205px;
+            top: 79px;
+            width: 108px;
+            height: 56px;
+            display: flex;
+            -webkit-transform: rotate(354deg);
+            background-color: rgba(57, 197, 188, 1);
+            box-sizing: border-box;
+            border-left: 0px;
+            border-top: 0px;
+        }
+
+        #a10 {
+            position: absolute;
+            left: 154px;
+            top: 230px;
+            width: 71px;
+            height: 42px;
+            display: flex;
+            background-color: rgba(253, 239, 228, 1);
+            box-sizing: border-box;
+            border-right: 2px solid #000000;
+        }
+
+        #a11 {
+            position: absolute;
+            left: 232px;
+            top: 295px;
+            width: 108px;
+            height: 46px;
+            display: flex;
+            background-color: rgba(253, 239, 228, 1);
+            box-sizing: border-box;
+            border-top: 2px solid #000000;
+            border-radius: 0 72px 0 0;
+        }
+
+        /* 脖子左，可能要调 */
+        #a12 {
+            position: absolute;
+            left: 154px;
+            top: 232px;
+            width: 56px;
+            height: 37px;
+            display: flex;
+            -webkit-transform: rotate(8deg);
+            background-color: rgba(253, 239, 228, 1);
+            box-sizing: border-box;
+            border-left: 2px solid #000000;
+
+        }
+
+        #a14 {
+            position: absolute;
+            left: 147px;
+            top: 258px;
+            width: 34px;
+            height: 58px;
+            display: flex;
+            background-color: rgba(190, 193, 202, 1);
+            box-sizing: border-box;
+            border-top: 2px solid #000000;
+        }
+
+        #a15 {
+            position: absolute;
+            left: 174px;
+            top: 263px;
+            width: 60px;
+            height: 57px;
+            display: flex;
+            -webkit-transform: rotate(9deg);
+            background-color: rgba(190, 193, 202, 1);
+            box-sizing: border-box;
+            border-top: 2px solid #000000;
+        }
+
+        #a16 {
+            position: absolute;
+            left: 139px;
+            top: 276px;
+            width: 96px;
+            height: 25px;
+            display: flex;
+            -webkit-transform: rotate(24deg);
+            background-color: rgba(190, 193, 202, 1);
+            box-sizing: border-box;
+            border-left: 2px solid #000000;
+        }
+
+        #a17 {
+            position: absolute;
+            left: 165px;
+            top: 290px;
+            width: 87px;
+            height: 24px;
+            display: flex;
+            -webkit-transform: rotate(324deg);
+            background-color: rgba(190, 193, 202, 1);
+            box-sizing: border-box;
+            border-right: 2px solid #000000;
+        }
+
+        #a18 {
+            position: absolute;
+            left: 200px;
+            top: 318px;
+            width: 47px;
+            height: 26px;
+            display: flex;
+            -webkit-transform: rotate(353deg);
+            background-color: rgba(190, 193, 202, 1);
+            box-sizing: border-box;
+            border-right: 2px solid #000000;
+        }
+
+        #a20 {
+            position: absolute;
+            left: 179px;
+            top: 155px;
+            width: 97px;
+            height: 89px;
+            display: flex;
+            -webkit-transform: rotate(7deg);
+            background-color: rgba(253, 239, 228, 1);
+            box-sizing: border-box;
+            border-bottom: 2px solid #000000;
+        }
+
+        #a21 {
+            position: absolute;
+            left: 147px;
+            top: 64px;
+            width: 138px;
+            height: 136px;
+            display: flex;
+            background-color: rgba(253, 239, 228, 1);
+            box-sizing: border-box;
+            border-right: 2px solid #000000;
+        }
+
+        #a22 {
+            position: absolute;
+            left: 148px;
+            top: 156px;
+            width: 138px;
+            height: 71px;
+            display: flex;
+            -webkit-transform: rotate(20deg);
+            background-color: rgba(253, 239, 228, 1);
+            box-sizing: border-box;
+            border-right: 2px solid #000000;
+        }
+
+        #a23 {
+            position: absolute;
+            left: 265px;
+            top: 152px;
+            width: 28px;
+            height: 32px;
+            display: flex;
+            background-color: rgba(255, 255, 255, 0);
+            box-sizing: border-box;
+            border: 2px solid #000000;
+            border-top: 0px;
+            border-right: 0px;
+            border-radius: 0 0 0 31px;
+        }
+
+        #a25 {
+            position: absolute;
+            left: 166px;
+            top: 160px;
+            width: 61px;
+            height: 36px;
+            display: flex;
+            -webkit-transform: rotate(340deg);
+            background-color: rgba(255, 255, 255, 1);
+            border: none;
+            border-radius: 150px;
+            border-top-right-radius: 0px;
+        }
+
+        #a26 {
+            position: absolute;
+            left: 174px;
+            top: 163px;
+            width: 50px;
+            height: 36px;
+            display: flex;
+            -webkit-transform: rotate(15deg);
+            background-color: rgba(255, 255, 255, 1);
+            border: none;
+            border-radius: 150px;
+            border-top-right-radius: 0px;
+        }
+
+        #a27 {
+            position: absolute;
+            left: 173px;
+            top: 159px;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            background-color: rgba(70, 170, 167, 1);
+            box-sizing: border-box;
+            border: 2px solid #000000;
+            border-radius: 20px;
+        }
+
+        #a28 {
+            position: absolute;
+            left: 189px;
+            top: 176px;
+            width: 12px;
+            height: 12px;
+            display: flex;
+            background-color: rgba(255, 255, 255, 1);
+            box-sizing: border-box;
+            border: 1px solid rgb(0, 0, 0);
+            border-radius: 10px;
+        }
+
+        #a29 {
+            position: absolute;
+            left: 166px;
+            top: 150px;
+            width: 54px;
+            height: 46px;
+            display: flex;
+            -webkit-transform: rotate(15deg);
+            background-color: rgba(255, 255, 255, 0);
+            box-sizing: border-box;
+            border: 4px solid rgb(0, 0, 0);
+            border-right: 0px;
+            border-bottom: 0px;
+            border-radius: 74px 0 0 0;
+        }
+
+        #a30 {
+            position: absolute;
+            left: 186px;
+            top: 141px;
+            width: 34px;
+            height: 27px;
+            display: flex;
+            -webkit-transform: rotate(30deg);
+            background-color: rgba(255, 255, 255, 0);
+            box-sizing: border-box;
+            border: 2px solid rgba(85, 85, 85, 1);
+            border-right: 0px;
+            border-bottom: 0px;
+            border-radius: 68px 0 0 0;
+        }
+
+        #a31 {
+            position: absolute;
+            left: 161px;
+            top: 100px;
+            width: 57px;
+            height: 47px;
+            display: flex;
+            -webkit-transform: rotate(9deg);
+            background-color: rgba(255, 255, 255, 0);
+            box-sizing: border-box;
+            border: 2px solid #000000;
+            border-right: 0px;
+            border-bottom: 0px;
+            border-radius: 78px 0 0 0;
+        }
+
+        #a33 {
+            position: absolute;
+            left: 269px;
+            top: 124px;
+            width: 12px;
+            height: 46px;
+            display: flex;
+            -webkit-transform: rotate(354deg);
+            background-color: rgba(255, 255, 255, 1);
+            border: none;
+            border-radius: 8px 0 0 0;
+        }
+
+        #a34 {
+            position: absolute;
+            left: 263px;
+            top: 119px;
+            width: 25px;
+            height: 26px;
+            display: flex;
+            -webkit-transform: rotate(354deg);
+            background-color: rgba(255, 255, 255, 0);
+            box-sizing: border-box;
+            border: 4px solid rgb(0, 0, 0);
+            border-right: 0px;
+            border-bottom: 0px;
+            border-radius: 149px 0 0 0;
+
+        }
+
+        #a35 {
+            position: absolute;
+            left: 267px;
+            top: 131px;
+            width: 12px;
+            height: 41px;
+            display: flex;
+            -webkit-transform: rotate(354deg);
+            background-color: rgba(66, 172, 167, 1);
+            box-sizing: border-box;
+            border: 2px solid rgb(0, 0, 0);
+            border-radius: 150px;
+        }
+
+        #a36 {
+            position: absolute;
+            left: 257px;
+            top: 83px;
+            width: 26px;
+            height: 13px;
+            display: flex;
+            -webkit-transform: rotate(9deg);
+            background-color: rgba(255, 255, 255, 0);
+            box-sizing: border-box;
+            border: 2px solid rgb(0, 0, 0);
+            border-right: 0px;
+            border-bottom: 0px;
+            border-radius: 78px 0 0 0;
+        }
+
+        #a38 {
+            position: absolute;
+            left: 274px;
+            top: 53px;
+            width: 22px;
+            height: 81px;
+            display: flex;
+            -webkit-transform: rotate(336deg);
+            background-color: rgba(57, 197, 188, 1);
+            box-sizing: border-box;
+            border-left: 2px solid rgb(0, 0, 0);
+
+        }
+
+        #a39 {
+            position: absolute;
+            left: 289px;
+            top: 130px;
+            width: 10px;
+            height: 44px;
+            display: flex;
+            -webkit-transform: rotate(10deg);
+            background-color: rgba(57, 197, 188, 0);
+            box-sizing: border-box;
+            border-left: 2px solid rgb(0, 0, 0);
+        }
+
+        #a40 {
+            position: absolute;
+            left: 270px;
+            top: 52px;
+            width: 30px;
+            height: 34px;
+            display: flex;
+            background-color: rgba(57, 197, 188, 1);
+            border: none;
+        }
+
+        #a42 {
+            position: absolute;
+            left: 225px;
+            top: 59px;
+            width: 11px;
+            height: 114px;
+            display: flex;
+            background-color: rgba(57, 197, 188, 1);
+            box-sizing: border-box;
+            border-left: 2px solid rgb(0, 0, 0);
+        }
+
+        #a43 {
+            position: absolute;
+            left: 235px;
+            top: 52px;
+            width: 23px;
+            height: 88px;
+            display: flex;
+            background-color: rgba(57, 197, 188, 1);
+            border: none;
+        }
+
+        #a44 {
+            position: absolute;
+            left: 223px;
+            top: 83px;
+            width: 70px;
+            height: 22px;
+            display: flex;
+            -webkit-transform: rotate(285deg);
+            background-color: rgba(57, 197, 188, 1);
+            border: none;
+        }
+
+        #a45 {
+            position: absolute;
+            left: 228px;
+            top: 138px;
+            width: 27px;
+            height: 15px;
+            display: flex;
+            -webkit-transform: rotate(320deg);
+            background-color: rgba(57, 197, 188, 1);
+            border: none;
+        }
+
+        #a46 {
+            position: absolute;
+            left: 218px;
+            top: 154px;
+            width: 45px;
+            height: 7px;
+            display: flex;
+            -webkit-transform: rotate(305deg);
+            background-color: rgba(57, 197, 188, 1);
+            box-sizing: border-box;
+            border: 2px solid rgb(0, 0, 0);
+            border-top: 0px;
+            border-right: 0px;
+            border-radius: 0 0 23px 0;
+        }
+
+        #a47 {
+            position: absolute;
+            left: 261px;
+            top: 52px;
+            width: 7px;
+            height: 121px;
+            display: flex;
+            -webkit-transform: rotate(15deg);
+            background-color: rgba(57, 197, 188, 1);
+            box-sizing: border-box;
+            border: 2px solid rgb(0, 0, 0);
+            border-top: 0px;
+            border-radius: 0 0 6px 0;
+        }
+
+        #a48 {
+            position: absolute;
+            left: 228px;
+            top: 58px;
+            width: 67px;
+            height: 33px;
+            display: flex;
+            -webkit-transform: rotate(292deg);
+            background-color: rgba(57, 197, 188, 1);
+            border: none;
+        }
+
+        #a49 {
+            position: absolute;
+            left: 247px;
+            top: 45px;
+            width: 32px;
+            height: 51px;
+            display: flex;
+            -webkit-transform: rotate(15deg);
+            background-color: rgba(255, 255, 255, 0);
+            box-sizing: border-box;
+            border: 2px solid rgb(0, 0, 0);
+            border-left: 0px;
+            border-bottom: 0px;
+            border-radius: 0 162px 0 0;
+        }
+
+        #a50 {
+            position: absolute;
+            left: 217px;
+            top: 56px;
+            width: 32px;
+            height: 61px;
+            display: flex;
+            -webkit-transform: rotate(345deg);
+            background-color: rgba(57, 197, 188, 1);
+            box-sizing: border-box;
+            border-left: 2px solid rgb(0, 0, 0);
+        }
+
+        #a52 {
+            position: absolute;
+            left: 135px;
+            top: 47px;
+            width: 71px;
+            height: 88px;
+            display: flex;
+            -webkit-transform: rotate(22deg);
+            background-color: rgba(57, 197, 188, 1);
+            box-sizing: border-box;
+            border-right: 2px solid rgb(0, 0, 0);
+        }
+
+        #a53 {
+            position: absolute;
+            left: 137px;
+            top: 128px;
+            width: 44px;
+            height: 42px;
+            display: flex;
+            -webkit-transform: rotate(30deg);
+            background-color: rgba(57, 197, 188, 1);
+            box-sizing: border-box;
+            border-right: 2px solid rgb(0, 0, 0);
+        }
+
+        #a54 {
+            position: absolute;
+            left: 126px;
+            top: 78px;
+            width: 34px;
+            height: 117px;
+            display: flex;
+            -webkit-transform: rotate(352deg);
+            background-color: rgba(57, 197, 188, 1);
+            box-sizing: border-box;
+            border-right: 2px solid rgb(0, 0, 0);
+        }
+
+        #a55 {
+            position: absolute;
+            left: 117px;
+            top: 145px;
+            width: 42px;
+            height: 90px;
+            display: flex;
+            -webkit-transform: rotate(330deg);
+            background-color: rgba(57, 197, 188, 1);
+            border: none;
+            border-radius: 0 0 0 150px;
+        }
+
+        #a56 {
+            position: absolute;
+            left: 172px;
+            top: 190px;
+            width: 10px;
+            height: 60px;
+            display: flex;
+            -webkit-transform: rotate(330deg);
+            background-color: rgba(57, 197, 188, 1);
+        }
+
+        #a57 {
+            position: absolute;
+            left: 152px;
+            top: 204px;
+            width: 13px;
+            height: 51px;
+            display: flex;
+            -webkit-transform: rotate(306deg);
+            background-color: rgba(57, 197, 188, 1);
+            border-radius: 0 0 0 150px;
+        }
+
+        #a58 {
+            position: absolute;
+            left: 161px;
+            top: 194px;
+            width: 15px;
+            height: 56px;
+            display: flex;
+            -webkit-transform: rotate(315deg);
+            background-color: rgba(57, 197, 188, 1);
+        }
+
+        #a59 {
+            position: absolute;
+            left: 188px;
+            top: 221px;
+            width: 4px;
+            height: 51px;
+            display: flex;
+            -webkit-transform: rotate(285deg);
+            background-color: rgba(57, 197, 188, 1);
+            border-radius: 0 0 150px 0;
+        }
+
+        #a60 {
+            position: absolute;
+            left: 182px;
+            top: 187px;
+            width: 5px;
+            height: 71px;
+            display: flex;
+            -webkit-transform: rotate(330deg);
+            background-color: rgba(57, 197, 188, 1);
+            box-sizing: border-box;
+            border-right: 2px solid rgb(0, 0, 0);
+        }
+
+        #a61 {
+            position: absolute;
+            left: 100px;
+            top: 83px;
+            width: 115px;
+            height: 170px;
+            display: flex;
+            background-color: rgba(57, 197, 188, 0);
+            box-sizing: border-box;
+            border: 2px solid rgb(0, 0, 0);
+            border-top: 0px;
+            border-right: 0px;
+            border-radius: 0 0 0 150px;
+        }
+
+        #a63 {
+            position: absolute;
+            left: 31px;
+            top: 51px;
+            width: 86px;
+            height: 11px;
+            display: flex;
+            -webkit-transform: rotate(354deg);
+            background-color: rgba(62, 63, 68, 1);
+            box-sizing: border-box;
+            border: 2px solid rgb(0, 0, 0);
+        }
+
+        #a64 {
+            position: absolute;
+            left: 95px;
+            top: 51px;
+            width: 27px;
+            height: 141px;
+            display: flex;
+            -webkit-transform: rotate(355deg);
+            background-color: rgba(62, 63, 68, 1);
+            box-sizing: border-box;
+            border: 2px solid rgb(0, 0, 0);
+            border-top: 0px;
+            border-radius: 0 0 2px 2px;
+        }
+
+        #a65 {
+            position: absolute;
+            left: 31px;
+            top: 55px;
+            width: 75px;
+            height: 4px;
+            display: flex;
+            -webkit-transform: rotate(354deg);
+            background-color: rgba(236, 61, 88, 1);
+            border: none;
+        }
+
+        #a66 {
+            position: absolute;
+            left: 101px;
+            top: 51px;
+            width: 11px;
+            height: 140px;
+            display: flex;
+            -webkit-transform: rotate(355deg);
+            background-color: rgba(236, 61, 88, 1);
+            border-radius: 0 0 2px 2px;
+        }
+
+        #a68 {
+            position: absolute;
+            left: -52px;
+            top: 168px;
+            width: 248px;
+            height: 22px;
+            display: flex;
+            -webkit-transform: rotate(75deg);
+            background-color: rgba(57, 197, 188, 1);
+            box-sizing: border-box;
+            border-left: 2px solid rgb(0, 0, 0);
+        }
+
+        #a69 {
+            position: absolute;
+            left: 26px;
+            top: 75px;
+            width: 67px;
+            height: 39px;
+            display: flex;
+            -webkit-transform: rotate(105deg);
+            background-color: rgba(57, 197, 188, 1);
+            box-sizing: border-box;
+            border-left: 2px solid rgb(0, 0, 0);
+        }
+
+        #a70 {
+            position: absolute;
+            left: 43px;
+            top: 72px;
+            width: 56px;
+            height: 127px;
+            display: flex;
+            -webkit-transform: rotate(350deg);
+            background-color: rgba(57, 197, 188, 1);
+            box-sizing: border-box;
+            border-right: 2px solid rgb(0, 0, 0);
+        }
+
+        #a71 {
+            position: absolute;
+            left: 71px;
+            top: 183px;
+            width: 56px;
+            height: 127px;
+            display: flex;
+            -webkit-transform: rotate(340deg);
+            background-color: rgba(57, 197, 188, 1);
+            box-sizing: border-box;
+            border-right: 2px solid rgb(0, 0, 0);
+        }
+
+        #a72 {
+            position: absolute;
+            left: 113px;
+            top: 239px;
+            width: 56px;
+            height: 127px;
+            display: flex;
+            -webkit-transform: rotate(306deg);
+            background-color: rgba(57, 197, 188, 1);
+            box-sizing: border-box;
+            border-right: 2px solid rgb(0, 0, 0);
+        }
+
+        #a73 {
+            position: absolute;
+            left: 154px;
+            top: 302px;
+            width: 56px;
+            height: 44px;
+            display: flex;
+            -webkit-transform: rotate(291deg);
+            background-color: rgba(57, 197, 188, 1);
+            box-sizing: border-box;
+            border-right: 2px solid rgb(0, 0, 0);
+        }
+
+        #a74 {
+            position: absolute;
+            left: 195px;
+            top: 291px;
+            width: 60px;
+            height: 26px;
+            display: flex;
+            -webkit-transform: rotate(345deg);
+            background-color: rgba(57, 197, 188, 1);
+            box-sizing: border-box;
+            border-top: 2px solid rgb(0, 0, 0);
+        }
+
+        #a75 {
+            position: absolute;
+            left: 199px;
+            top: 304px;
+            width: 68px;
+            height: 24px;
+            display: flex;
+            -webkit-transform: rotate(323deg);
+            background-color: rgba(57, 197, 188, 1);
+            box-sizing: border-box;
+            border-bottom: 2px solid rgb(0, 0, 0);
+
+        }
+
+        /* 后发片，可能需要微调 */
+        #a76 {
+            position: absolute;
+            left: 222px;
+            top: 299px;
+            width: 68px;
+            height: 10px;
+            display: flex;
+            -webkit-transform: rotate(339deg);
+            background-color: rgba(57, 197, 188, 1);
+            box-sizing: border-box;
+            border-bottom: 2px solid rgb(0, 0, 0);
+
+        }
+
+        #a77 {
+            position: absolute;
+            left: 247px;
+            top: 287px;
+            width: 60px;
+            height: 6px;
+            display: flex;
+            -webkit-transform: rotate(6deg);
+            background-color: rgba(57, 197, 188, 1);
+            box-sizing: border-box;
+            border: 2px solid rgb(0, 0, 0);
+            border-left: 0px;
+            border-bottom: 0px;
+            border-radius: 0 17px 0 0;
+        }
+
+        #a78 {
+            position: absolute;
+            left: 157px;
+            top: 337px;
+            width: 56px;
+            height: 24px;
+            display: flex;
+            -webkit-transform: rotate(330deg);
+            background-color: rgba(57, 197, 188, 1);
+            box-sizing: border-box;
+            border-bottom: 2px solid rgb(0, 0, 0);
+        }
+
+        #a79 {
+            position: absolute;
+            left: 59px;
+            top: 336px;
+            width: 107px;
+            height: 64px;
+            display: flex;
+            -webkit-transform: rotate(330deg);
+            background-color: rgba(57, 197, 188, 1);
+            box-sizing: border-box;
+            border: 2px solid rgb(0, 0, 0);
+            border-top: 0px;
+            border-right: 0px;
+            border-radius: 0 0 0 83px;
+        }
+
+        #a80 {
+            position: absolute;
+            left: 17px;
+            top: 290px;
+            width: 75px;
+            height: 81px;
+            display: flex;
+            -webkit-transform: rotate(306deg);
+            background-color: rgba(57, 197, 188, 1);
+            box-sizing: border-box;
+            border: 2px solid rgb(0, 0, 0);
+            border-right: 0px;
+            border-bottom: 0px;
+            border-radius: 171px 0 0 0;
+        }
+
+        #a81 {
+            position: absolute;
+            left: 29px;
+            top: 63px;
+            width: 25px;
+            height: 252px;
+            display: flex;
+            background-color: rgba(57, 197, 188, 1);
+            box-sizing: border-box;
+            border-left: 2px solid rgb(0, 0, 0);
+
+        }
+
+        #a82 {
+            position: absolute;
+            left: 51px;
+            top: 200px;
+            width: 58px;
+            height: 145px;
+            display: flex;
+            -webkit-transform: rotate(345deg);
+            background-color: rgba(57, 197, 188, 1);
+            box-sizing: border-box;
+        }
+
+        #a83 {
+            position: absolute;
+            left: 230px;
+            top: 295px;
+            width: 45px;
+            height: 10px;
+            display: flex;
+            -webkit-transform: rotate(345deg);
+            background-color: rgba(57, 197, 188, 1);
+            box-sizing: border-box;
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ------------------------------------------------- -->
+    <div id="Miku" class="miku_ai">
+        <div class="waikuang"></div>
+        <div id="xuehua1" class="xuehua"></div>
+        <div id="xuehua2" class="xuehua"></div>
+        <div id="xuehua3" class="xuehua"></div>
+        <div id="xuehua4" class="xuehua"></div>
+        <div id="xuehua5" class="xuehua"></div>
+        <div id="xuehua6" class="xuehua"></div>
+        <div id="xuehua7" class="xuehua"></div>
+        <div id="waikuang01"></div>
+        <div class="text_Miku">Miku</div>
+        <div class="text_chuyinweilai">—— * 初音未来 * ——</div>
+        <!-- 后后发片 -->
+        <div id="a1"></div>
+        <div id="a2"></div>
+        <div id="a3" class=" tuoyuan "></div>
+
+        <!-- 后发片  -->
+        <div id="a4">
+            <div id="a5"></div>
+            <div id="a6"></div>
+            <div id="a7"></div>
+            <div id="a8"></div>
+        </div>
+
+        <!-- 身体 -->
+        <div id="a9">
+            <div id="a10"></div>
+            <div id="a11"></div>
+            <div id="a12"></div>
+
+        </div>
+
+        <!-- 衣服 -->
+        <div id="a13">
+            <div id="a14"></div>
+            <div id="a15"></div>
+            <div id="a16"></div>
+            <div id="a17"></div>
+            <div id="a18"></div>
+        </div>
+
+        <!-- 脸 -->
+        <div id="a19">
+            <div id="a20"></div>
+            <div id="a21"></div>
+            <div id="a22"></div>
+            <div id="a23"></div>
+        </div>
+
+        <!-- 左眼 -->
+        <div id="a24">
+            <div id="a25"></div>
+            <div id="a26"></div>
+            <div id="a27"></div>
+            <div id="a28"></div>
+            <div id="a29"></div>
+            <div id="a30"></div>
+            <div id="a31"></div>
+        </div>
+
+        <!-- 右眼 -->
+        <div id="a32">
+            <div id="a33"></div>
+            <div id="a34"></div>
+            <div id="a35"></div>
+            <div id="a36"></div>
+        </div>
+
+        <!-- 右边第一发 -->
+        <div id="a37">
+            <div id="a38"></div>
+            <div id="a39"></div>
+            <div id="a40"></div>
+        </div>
+
+        <!-- 中间发 -->
+        <div id="a41">
+            <div id="a42"></div>
+            <div id="a43"></div>
+            <div id="a44"></div>
+            <div id="a45"></div>
+            <div id="a46"></div>
+            <div id="a47"></div>
+            <div id="a48"></div>
+            <div id="a49"></div>
+            <div id="a50"></div>
+        </div>
+
+        <!-- 左发片 -->
+        <div id="a51">
+            <div id="a52"></div>
+            <div id="a53"></div>
+            <div id="a54"></div>
+            <div id="a55"></div>
+            <div id="a56"></div>
+            <div id="a57"></div>
+            <div id="a58"></div>
+            <div id="a59"></div>
+            <div id="a60"></div>
+            <div id="a61"></div>
+        </div>
+
+        <!-- 发卡 -->
+        <div id="a62">
+            <div id="a63"></div>
+            <div id="a64"></div>
+            <div id="a65"></div>
+            <div id="a66"></div>
+        </div>
+
+        <!-- 马尾 -->
+        <div id="a67">
+            <div id="a68"></div>
+            <div id="a69"></div>
+            <div id="a70"></div>
+            <div id="a71"></div>
+            <div id="a72"></div>
+            <div id="a73"></div>
+            <div id="a74"></div>
+            <div id="a75"></div>
+            <div id="a76"></div>
+            <div id="a77"></div>
+            <div id="a78"></div>
+            <div id="a79"></div>
+            <div id="a80"></div>
+            <div id="a81"></div>
+            <div id="a82"></div>
+            <div id="a83"></div>
+        </div>
+    </div>
+</body>
+
+</html>

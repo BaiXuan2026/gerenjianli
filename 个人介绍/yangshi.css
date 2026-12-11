@@ -1,0 +1,182 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  list-style: none;
+  text-decoration: none;
+}
+
+/* body{
+    background-image:url(./头像/【哲风壁纸】春日花卉-春日蓝天.png);
+    background-size: cover; 
+    background-repeat: no-repeat; 
+    background-position: center; 
+    background-attachment: fixed; 
+    min-height: 100vh; 
+  } */
+
+body {
+  background-image: url(./头像/【哲风壁纸】春日花卉-春日蓝天.png);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+.daohanglan {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #64a7eb;
+  padding: 15px 20px;
+  z-index: 999;
+}
+
+.daohanglan a {
+  color: #cedfff;
+  text-decoration: none;
+  margin-right: 20px;
+}
+
+body {
+  padding-top: 60px;
+}
+
+.content {
+  height: 2000px;
+  padding: 20px;
+}
+
+/* -------------------------------------------------------------------------------------------- */
+#shouye {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  background-color: #ffffffdf;
+  border: 0px solid #ffffff;
+  border-radius: 15px;
+  padding: 24px 32px;
+  width: 80%;
+  margin: 0 auto;
+  min-width: 450px;
+  margin-top: 50px;
+}
+
+.avatar {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: #a0d8ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+.info h3 {
+  font-size: 24px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.info p {
+  font-size: 20px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ----------------------------------------------------------------------------------- */
+
+#zuopingji {
+  background-color: #ffffff;
+  width: 80%;
+  height: 600px;
+  max-width: 1200px;
+  min-width: 450px;
+  margin: 40px auto;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+#zuopingji ul {
+  display: flex;
+  background-color: #64a7eb;
+}
+
+
+
+#zuopingji li {
+  flex: 1;
+  text-align: center;
+}
+
+#zuopingji li a {
+  display: block;
+  padding: 16px 0;
+  color: white;
+  font-size: 18px;
+  transition: background-color 0.3s;
+}
+
+#zuopingji li a:hover {
+  background-color: #66b1ff;
+}
+
+#zuopingji li a.active {
+  background-color: #1d84ff;
+  font-weight: bold;
+}
+
+#zuopingji iframe {
+  width: 100%;
+  height: 542px;
+  border: none;
+}
+
+/* --------------------------------------------------------------------------------------- */
+#lianxi {
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  padding: 20px 25px;
+  margin: 30px auto;
+  width: 80%;
+  text-align: center;
+}
+
+#lianxi a {
+  color: #333333;
+  text-decoration: none;
+  font-size: 16px;
+  line-height: 1.6;
+  transition: color 0.3s ease;
+}
+
+#lianxi a:hover {
+  color: #409eff;
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  #lianxi {
+    padding: 15px 20px;
+    font-size: 14px;
+  }
+}

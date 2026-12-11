@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cyx的日历作业</title>
+    <style>
+        body {
+            background-color: #FFFDD0;
+        }
+
+        .hezi01 {
+            padding: 0px;
+            width: 650px;
+            height: 400px;
+            margin: 50px auto;
+            background-image: url("./日历背景.png");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            border-radius: 20px;
+            border: 1px solid #ccc;
+            box-shadow: 0 0 5px 5px rgba(255, 255, 255, 0.8);
+               
+        }
+
+        .hezi02 {
+            width: 438px;
+            margin-top: 67px;
+            margin-left: 20px;
+            background-color: hsla(57, 100%, 91%, 0.812);
+            border-radius: 20px;
+            border: 1px solid #ccc;
+        }
+
+        table {
+            color: rgb(0, 77, 37);
+            text-align: center;
+            font: 14px "楷体";
+            width: 100%;
+            height: 100%;
+        }
+
+        caption {
+            font-size: 25px;
+            padding: 6px;
+            border-bottom: 2px solid rgb(0, 77, 37);
+        }
+
+
+        td {
+            position: relative;
+            cursor: pointer;
+        }
+
+
+        /* :nth-child(-n+2) {
+            color: #ccc;
+        } */
+
+        tbody tr:nth-child(1) td:nth-child(-n+2) {
+            color: #8b8b8b;
+            font-size: 12px;
+        }
+
+        tbody tr:nth-child(5) td:nth-child(n+6):nth-child(-n+7) {
+            color: #8b8b8b;
+            font-size: 12px;
+        }
+
+        tbody tr:nth-child(6) {
+            color: #8b8b8b;
+            font-size: 12px;
+        }
+
+        tbody tr:nth-child(1) td:nth-child(3) {
+            position: relative;
+            overflow: visible;
+        }
+
+        tbody tr:nth-child(1) td:nth-child(3)::after,
+        tbody tr:nth-child(2) td:nth-child(1)::after,
+        tbody tr:nth-child(2) td:nth-child(3)::after,
+        tbody tr:nth-child(4) td:nth-child(4)::after,
+        tbody tr:nth-child(5) td:nth-child(3)::after,
+        tbody tr:nth-child(6) td:nth-child(5)::after {
+            content: "";
+            display: block;
+            position: absolute;
+            top: 120px;
+            left: 100px;
+            transform: translate(-50%, -50%);
+            width: 120px;
+            height: 160px;
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            border: 3px solid rgb(255, 255, 255);
+            border-radius: 20px;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        tbody tr:nth-child(1) td:nth-child(3)::after {
+            background-image: url("./国庆.png");
+        }
+
+        tbody tr:nth-child(2) td:nth-child(1)::after {
+            background-image: url("./中秋.png");
+        }
+
+        tbody tr:nth-child(2) td:nth-child(3)::after {
+            background-image: url("./寒露.png");
+        }
+
+        tbody tr:nth-child(4) td:nth-child(4)::after {
+            background-image: url("./霜降.png");
+        }
+
+        tbody tr:nth-child(5) td:nth-child(3)::after {
+            background-image: url("./重阳节.png");
+        }
+
+        tbody tr:nth-child(6) td:nth-child(5)::after {
+            background-image: url("./立冬.png");
+        }
+
+
+        tbody tr:nth-child(1) td:nth-child(3):hover::after,
+        tbody tr:nth-child(2) td:nth-child(1):hover::after,
+        tbody tr:nth-child(2) td:nth-child(3):hover::after,
+        tbody tr:nth-child(4) td:nth-child(4):hover::after,
+        tbody tr:nth-child(5) td:nth-child(3):hover::after,
+        tbody tr:nth-child(6) td:nth-child(5):hover::after {
+            opacity: 1;
+        }
+
+
+
+        /* 隐藏 radio 按钮 */
+        td input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+
+        /* label 覆盖整个单元格 */
+        td label {
+            display: block;
+            border-radius: 35px;
+            transition: all 0.2s;
+        }
+
+        /* 鼠标悬停效果 */
+        td label:hover {
+            border: 1px solid rgb(21, 115, 53);
+            background-color: hsla(134, 100%, 10%, 0.384);
+            color: rgb(255, 255, 255);
+        }
+
+        /* 选中状态样式（点击其他日期时的高亮） */
+        td input[type="radio"]:checked+label {
+            border: 1px solid rgb(15, 101, 144);
+            color: rgb(0, 110, 255);
+        }
+
+        /* 今天的日期固定样式 */
+        td.today label {
+            background-color: rgb(243, 195, 50);
+            /* 橙色背景 */
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="hezi01">
+        <div class="hezi02">
+            <table>
+                <caption>October 2025</caption>
+                <thead>
+                    <tr>
+                        <th>星期一</th>
+                        <th>星期二</th>
+                        <th>星期三</th>
+                        <th>星期四</th>
+                        <th>星期五</th>
+                        <th>星期六</th>
+                        <th>星期日</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><input type="radio" name="calendar" id="d29"><label for="d29">29<br>初八</label></td>
+                        <td><input type="radio" name="calendar" id="d30"><label for="d30">30<br>初九</label></td>
+                        <td><input type="radio" name="calendar" id="d1"><label for="d1">1<br>国庆</label></td>
+                        <td><input type="radio" name="calendar" id="d2"><label for="d2">2<br>十一</label></td>
+                        <td><input type="radio" name="calendar" id="d3"><label for="d3">3<br>十二</label></td>
+                        <td><input type="radio" name="calendar" id="d4"><label for="d4">4<br>十三</label></td>
+                        <td><input type="radio" name="calendar" id="d5"><label for="d5">5<br>十四</label></td>
+                    </tr>
+                    <tr>
+                        <td><input type="radio" name="calendar" id="d6"><label for="d6">6<br>中秋节</label></td>
+                        <td><input type="radio" name="calendar" id="d7"><label for="d7">7<br>十六</label></td>
+                        <td><input type="radio" name="calendar" id="d8"><label for="d8">8<br>寒露</label></td>
+                        <td><input type="radio" name="calendar" id="d9"><label for="d9">9<br>十八</label></td>
+                        <td><input type="radio" name="calendar" id="d10"><label for="d10">10<br>十九</label></td>
+                        <td><input type="radio" name="calendar" id="d11"><label for="d11">11<br>二十</label></td>
+                        <td><input type="radio" name="calendar" id="d12"><label for="d12">12<br>廿一</label></td>
+                    </tr>
+                    <tr>
+                        <td><input type="radio" name="calendar" id="d13"><label for="d13">13<br>廿二</label></td>
+                        <td><input type="radio" name="calendar" id="d14"><label for="d14">14<br>廿三</label></td>
+                        <td><input type="radio" name="calendar" id="d15"><label for="d15">15<br>廿四</label></td>
+                        <td><input type="radio" name="calendar" id="d16"><label for="d16">16<br>廿五</label></td>
+                        <td><input type="radio" name="calendar" id="d17"><label for="d17">17<br>廿六</label></td>
+                        <td><input type="radio" name="calendar" id="d18"><label for="d18">18<br>廿七</label></td>
+                        <td><input type="radio" name="calendar" id="d19"><label for="d19">19<br>廿八</label></td>
+                    </tr>
+                    <tr>
+                        <td><input type="radio" name="calendar" id="d20"><label for="d20">20<br>廿九</label></td>
+                        <td><input type="radio" name="calendar" id="d21"><label for="d21">21<br>初一</label></td>
+                        <td><input type="radio" name="calendar" id="d22"><label for="d22">22<br>初二</label></td>
+                        <td><input type="radio" name="calendar" id="d23"><label for="d23">23<br>霜降</label></td>
+                        <td><input type="radio" name="calendar" id="d24"><label for="d24">24<br>初四</label></td>
+                        <td><input type="radio" name="calendar" id="d25"><label for="d25">25<br>初五</label></td>
+                        <td><input type="radio" name="calendar" id="d26"><label for="d26">26<br>初六</label></td>
+                    </tr>
+                    <tr>
+                        <td><input type="radio" name="calendar" id="d27"><label for="d27">27<br>初七</label></td>
+                        <td><input type="radio" name="calendar" id="d28"><label for="d28">28<br>初八</label></td>
+                        <td><input type="radio" name="calendar" id="d29-2"><label for="d29-2">29<br>重阳节</label></td>
+                        <td><input type="radio" name="calendar" id="d30-2"><label for="d30-2">30<br>初十</label></td>
+                        <td><input type="radio" name="calendar" id="d31"><label for="d31">31<br>十一</label></td>
+                        <td><input type="radio" name="calendar" id="d1-2"><label for="d1-2">1<br>十二</label></td>
+                        <td><input type="radio" name="calendar" id="d2-2"><label for="d2-2">2<br>十三</label></td>
+                    </tr>
+                    <tr>
+                        <td><input type="radio" name="calendar" id="d3-2"><label for="d3-2">3<br>十四</label></td>
+                        <td><input type="radio" name="calendar" id="d4-2"><label for="d4-2">4<br>十五</label></td>
+                        <td><input type="radio" name="calendar" id="d5-2"><label for="d5-2">5<br>十六</label></td>
+                        <td><input type="radio" name="calendar" id="d6-2"><label for="d6-2">6<br>十七</label></td>
+                        <td><input type="radio" name="calendar" id="d7-2"><label for="d7-2">7<br>立冬</label></td>
+                        <td><input type="radio" name="calendar" id="d8-2"><label for="d8-2">8<br>十九</label></td>
+                        <td><input type="radio" name="calendar" id="d9-2"><label for="d9-2">9<br>二十</label></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // 获取当前日期（本地时间）
+        const today = new Date();
+        const day = today.getDate();
+
+        // 给今天的日期添加 .today 类
+        const todayTd = document.querySelector(`td:has(#d${day})`);
+        if (todayTd) {
+            todayTd.classList.add('today');
+        }
+    </script>
+</body>
+
+</html>

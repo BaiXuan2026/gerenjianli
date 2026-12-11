@@ -1,0 +1,120 @@
+    body {
+    background-image: url('background01.png');
+    background-size: cover; 
+    background-position: center; 
+    background-repeat: no-repeat; 
+    background-attachment: fixed;
+    }
+
+    div{font-family: '宋体';
+        font-weight: 700;}
+
+    .text0 {
+        width: 700px;
+        height: 400px;
+        margin: 100px auto; 
+        padding: 20px;
+        background-color: rgba(255, 255, 255, 0.7);
+        border: 2px solid hsl(0, 0%, 100%);
+        box-shadow: 5px 5px 8px rgba(0, 0, 0, 0.3),0px 0px 40px rgb(255, 255, 255);
+        color: hsl(192, 76%, 8%);     
+    }
+
+    
+
+    .标题 {
+        color: hsl(205, 100%, 21%);
+        font-family: "玫瑰之晨", sans-serif;
+        text-align: center;
+        font-size: 2.5rem; 
+        font-weight: 600;
+        font-style: italic;
+        font-size: 36px;
+    }
+    .标题:hover {
+        color: rgba(0, 157, 255, 1); ; 
+        text-decoration: underline;
+    }
+
+    .书名{
+        font-size: 18px;
+        font-weight: 550;
+        font-style: italic;
+        -webkit-text-stroke: 0.5px rgb(79, 61, 150);
+    }
+    .书名:hover {
+        -webkit-text-stroke: 0.5px hsl(197, 100%, 61%);
+    }
+  
+    .text01::first-letter,
+    .text02::first-letter,
+    .text03::first-letter {
+        font-size: 2.7em; 
+        font-weight: bold; 
+        color: hsl(345, 69%, 46%); 
+        float: left; 
+        line-height: 0.8; 
+        margin-right: 5px; 
+    }
+     
+    .text01,.text02,.text03{
+        margin-bottom: 15px;
+    }
+
+    div:nth-of-type(2) {
+        color: rgb(12, 51, 135);
+    }
+    .段落里的书名::before {
+        content: ''; 
+        display: inline-block;
+        width: 40px;
+        height: 40px; 
+        background-image: url('ly.png'); 
+        background-size: cover; 
+        background-repeat: no-repeat;
+        margin-right: 5px; 
+        vertical-align: middle; 
+    }
+
+    .段落里的书名:nth-of-type(2)::before {
+        content: ''; 
+        background-image: url('sj.png'); 
+    }
+
+    .段落里的书名:nth-of-type(3)::before {
+        content: ''; 
+        background-image: url('zqg.png'); 
+    }
+
+    .text0::after {
+        content: "";
+        display: block;
+        margin: 40px 0px 0px -49px;
+        width: 800px;
+        height: 100px;
+        background-image: url("横幅.png");
+        background-size: cover;
+        background-position: center;
+        border-radius: 4px;
+        box-shadow: 0px 0px 20px rgb(255, 255, 255);
+    }
+
+    .overflow-text {
+        width: 200px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: inline-block;
+        cursor: help;
+    }
+
+    .text04 {
+        text-align: right; 
+        margin-top: -10px;
+        margin-bottom:10px;
+        text-shadow: 2px 2px 7px rgb(23, 123, 150);
+    }
+
+    .text03{
+        text-shadow: 2px 2px 2px rgba(32, 21, 133, 0.411);
+    }

@@ -1,0 +1,26 @@
+const zuopinhuihua = [
+{name: "抹茶蛋糕",   type: "Q版人物",    imgUrl: "./作品/绘画/Q版人物.jpg"},
+{name: "夏日清河",   type: "插图",    imgUrl: "./作品/绘画/插图.jpg"},
+{name: "童话聚会",   type: "插图2",    imgUrl: "./作品/绘画/插图2.jpg"},
+{name: "春月溪水",   type: "插图3",    imgUrl: "./作品/绘画/插图3.jpg"},
+{name: "稿件1",   type: "稿件1",    imgUrl: "./作品/绘画/稿件1.jpg"},
+{name: "稿件2",   type: "稿件2",    imgUrl: "./作品/绘画/稿件2.jpg"},
+{name: "角色设计",   type: "角色设计",    imgUrl: "./作品/绘画/角色设计.jpg"},
+{name: "角色设计2",   type: "角色设计2",    imgUrl: "./作品/绘画/角色设计2.jpg"},
+{name: "角色设计3",   type: "角色设计3",    imgUrl: "./作品/绘画/角色设计3.jpg"},
+{name: "同人图",   type: "同人图",    imgUrl: "./作品/绘画/同人图.jpg"},
+{name: "同人图2",   type: "同人图2",    imgUrl: "./作品/绘画/同人图2.jpg"},
+]
+
+
+const zuopinwangzhan =[
+{href:"./作品/网页/网页9/作业.html",imgurl:"./作品/网页/网页9/001.png",name:"文字排版"},
+{href:"./作品/网页/网页8/01.html",imgurl:"./作品/网页/网页8/001.png",name:"列表应用"},
+{href:"./作品/网页/网页7/曹雅欣作业 01.html",imgurl:"./作品/网页/网页7/001.png",name:"唯美日历"},
+{href:"./作品/网页/网页6/001.png",imgurl:"./作品/网页/网页6/001.png",name:"表格应用"},
+{href:"./作品/网页/网页5/29曹雅欣作业.html",imgurl:"./作品/网页/网页5/001.png",name:"边框绘图"},
+{href:"./作品/网页/网页4/29cyx会旋转的骰子.html",imgurl:"./作品/网页/网页4/001.png",name:"旋转骰子"},
+{href:"./作品/网页/网页3/29曹雅欣作业/29曹雅欣作业.html",imgurl:"./作品/网页/网页3/001.png",name:"弹性布局"},
+{href:"./作品/网页/网页2/29曹雅欣方法-区域布局.html",imgurl:"./作品/网页/网页2/001.png",name:"区域布局"},
+{href:"./作品/网页/网页1/29曹雅欣.html",imgurl:"./作品/网页/网页1/001.png",name:"滚动日历"},
+]

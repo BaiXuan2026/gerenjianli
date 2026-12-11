@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>联系我们</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, sans-serif;
+        }
+
+        body {
+            padding: 2rem 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            color: #333;
+        }
+
+        .biaoti {
+            text-align: center;
+            margin-bottom: 0.8rem;
+            font-size: 2rem;
+        }
+
+        .fubiaoti {
+            text-align: center;
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+
+        .lianxibiaodan {
+            background: #f9f9f9;
+            padding: 2rem;
+            border-radius: 8px;
+        }
+
+        .biaodanzu {
+            margin-bottom: 1.2rem;
+        }
+
+        .biaodanzu label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        .biaodankongjian {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .biaodankongjian:focus {
+            outline: none;
+            border-color: #4299e1;
+            box-shadow: 0 0 0 2px rgba(66, 153, 225, 0.2);
+        }
+
+        textarea.biaodankongjian {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .dongtaikuang {
+            position: relative;
+            margin-bottom: 1.2rem;
+        }
+
+        .dongtaikuang input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            padding-top: 1.2rem;
+        }
+
+        .dongtaikuang span {
+            position: absolute;
+            left: 0.8rem;
+            top: 0.8rem;
+            color: #999;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            pointer-events: none;
+        }
+
+        .dongtaikuang input:focus {
+            outline: none;
+            border-color: #4299e1;
+            box-shadow: 0 0 0 2px rgba(66, 153, 225, 0.2);
+        }
+
+        .dongtaikuang input:focus~span,
+        .dongtaikuang input:not(:placeholder-shown)~span {
+            transform: translateY(-0.6rem);
+            font-size: 0.75rem;
+            color: #4299e1;
+            background-color: #f9f9f9;
+            padding: 0 0.3rem;
+        }
+
+        .manyidu {
+            margin: 1.5rem 0;
+        }
+
+        .manyidu-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        .manyidu-range {
+            width: 100%;
+            margin: 0.8rem 0;
+        }
+
+        .manyidu-output {
+            color: #4299e1;
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+            display: block;
+        }
+
+        .anniu {
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .zhuyaoniu {
+            background: #4299e1;
+            color: white;
+            border: none;
+            margin-bottom: 0.8rem;
+        }
+
+        .zhuyaoniu:hover {
+            background: #3182ce;
+        }
+
+        .chongzhianniu {
+            background: #e2e8f0;
+            color: #4a5568;
+            border: none;
+        }
+
+        .chongzhianniu:hover {
+            background: #cbd5e0;
+        }
+
+        .chenggongxiaoxi {
+            background: #f0fff4;
+            color: #22c55e;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 class="biaoti">联系我们</h1>
+    <p class="fubiaoti">有任何问题或需求，请随时与我们联系，我们将尽快回复您</p>
+
+    <div class="lianxibiaodan">
+        <div class="chenggongxiaoxi" id="chenggongxiaoxi">
+            您的消息已发送成功，我们会尽快回复您！
+        </div>
+
+        <form id="lianxibiaodan">
+            <div class="dongtaikuang">
+                <input type="text" id="xingming" required placeholder="">
+                <span>姓名</span>
+            </div>
+
+            <div class="dongtaikuang">
+                <input type="tel" id="dianhua" required placeholder="">
+                <span>请输入您的联系电话</span>
+            </div>
+
+            <div class="biaodanzu">
+                <label for="shengri">生日</label>
+                <input type="date" id="shengri" class="biaodankongjian" required>
+            </div>
+
+            <div class="biaodanzu">
+                <label for="youxiang">邮箱</label>
+                <input type="email" id="youxiang" class="biaodankongjian" required>
+            </div>
+
+            <div class="biaodanzu">
+                <label for="zhuti">主题</label>
+                <input type="text" id="zhuti" class="biaodankongjian" required>
+            </div>
+
+            <div class="biaodanzu">
+                <label for="xiaoxi">消息</label>
+                <textarea id="xiaoxi" class="biaodankongjian" required></textarea>
+            </div>
+
+            <div class="manyidu">
+                <span class="manyidu-label">请评价您的满意度：</span>
+                0<input type="range" name="satisfaction" id="manyidu" min="0" max="100" step="1" value="50"
+                    class="manyidu-range">100
+                <output id="manyiduValue" class="manyidu-output">当前满意度：50分</output>
+            </div>
+
+            <button type="submit" class="anniu zhuyaoniu">发送消息</button>
+            <button type="reset" class="anniu chongzhianniu">重置</button>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById('lianxibiaodan');
+        const successMsg = document.getElementById('chenggongxiaoxi');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            successMsg.style.display = 'block';
+
+            form.reset();
+            document.getElementById('manyiduValue').textContent = '当前满意度：50分';
+
+            setTimeout(() => {
+                successMsg.style.display = 'none';
+            }, 3000);
+        });
+
+        const manyiduSlider = document.getElementById('manyidu');
+        const manyiduOutput = document.getElementById('manyiduValue');
+
+        manyiduSlider.addEventListener('input', function () {
+            manyiduOutput.textContent = `当前满意度：${this.value}分`;
+        });
+
+        document.querySelector('.chongzhianniu').addEventListener('click', function () {
+            setTimeout(() => {
+                manyiduOutput.textContent = `当前满意度：${manyiduSlider.value}分`;
+            }, 0);
+        });
+    </script>
+</body>
+
+</html>
